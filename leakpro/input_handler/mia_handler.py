@@ -57,14 +57,6 @@ class MIAHandler:
         self._load_criterion()
         self._load_dataloader_params(user_input_handler, _training)
 
-        # Attach methods defined in AbstractInputHandler from the training handler
-        for name, _ in inspect.getmembers(AbstractInputHandler, predicate=inspect.isfunction):
-            if hasattr(_training, name) and not name.startswith("__"):
-                attr = getattr(_training, name)
-                if callable(attr):
-                    attr = types.MethodType(attr, self)
-                setattr(self, name, attr)
-
     def _load_population(self:Self) -> None:
         """Load the population ``.npz`` and rebuild it with the data handler's ``UserDataset``.
 
